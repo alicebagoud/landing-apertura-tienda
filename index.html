@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Tienda Deportiva Bogotá: Actualización Requerida</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+      :root {
+        --blue: #2e39a0;
+        --verde: #80f8a8;
+        --hot-pink: #ff00c1;
+        --cyan: #00fff9;
+        --text-primary: #eaeaea;
+      }
+
+      #landing-atlantis {
+        background-image: linear-gradient(#3643ba3e, #00000000), url("#");
+        background-size: cover; /* Asegura que la imagen cubra todo el espacio sin deformarse */
+        background-position: center center; /* Centra la imagen */
+        background-attachment: fixed; /* ¡Esta es la clave! Fija la imagen para que el contenido se deslice sobre ella */
+        background-color: var(
+          --blue
+        ); /* Un color de respaldo por si la imagen no carga */
+
+        color: var(--text-primary);
+        font-family: "VT323", monospace;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        font-size: 22px;
+      }
+      #landing-atlantis:before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-image: repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.02) 2px,
+          transparent 2px,
+          transparent 20px
+        );
+        z-index: -1;
+      }
+      #landing-atlantis.modal-open {
+        overflow: hidden;
+      }
+
+      .span-neon {
+        color: var(--verde);
+      }
+      #landing-atlantis .section {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+      }
+      #landing-atlantis h1,
+      #landing-atlantis h2,
+      #landing-atlantis h3 {
+        margin: 0;
+        padding: 0;
+        text-transform: uppercase;
+      }
+
+      .glitch {
+        position: relative;
+        animation: glitch-skew 1s infinite linear alternate-reverse;
+        display: inline-block; /* Ayuda a que se comporte bien dentro de un párrafo */
+      }
+
+      .glitch::before,
+      .glitch::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(
+          --background-dark-blue
+        ); /* Asegúrate que coincida con tu fondo */
+      }
+
+      .glitch::before {
+        left: 2px;
+        text-shadow: -2px 0 var(--hot-pink);
+        animation: glitch-anim 5s infinite linear alternate-reverse;
+      }
+
+      .glitch::after {
+        left: -2px;
+        text-shadow: -2px 0 var(--cyan);
+        animation: glitch-anim2 1s infinite linear alternate-reverse;
+      }
+
+      #hero-glitch .glitch {
+        font-size: clamp(3rem, 12vw, 7rem);
+      }
+
+      .store-info .glitch {
+        font-size: 1.8rem; /* El mismo tamaño que el resto del texto */
+      }
+      #hero-glitch .subtext {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+      }
+      .typing-cursor {
+        animation: blink 1s step-end infinite;
+      }
+      .scroll-down-arrow {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 3rem;
+        color: var(--verde);
+        animation: bounce 2s infinite;
+        z-index: 100;
+      }
+
+      #update-required h2 {
+        font-size: clamp(2rem, 6vw, 4.5rem);
+      }
+      .part-1 img {
+        width: clamp(200px, 40vw, 350px);
+        margin: 1rem 0;
+      }
+      #update-required .hourglass-gif {
+        width: 100px; /* Ajusta el tamaño como prefieras */
+        margin: 1rem 0;
+        display: block; /* Asegura que ocupe su propia línea */
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0;
+      }
+      .part-2 img {
+        width: 400px;
+        vertical-align: middle;
+        margin: 10px;
+      }
+      #landing-atlantis #update-required .part-2-title {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* --- Secciones "1800 Horas" (Pin & Zoom) --- */
+      .hours-zoom-section {
+        text-transform: uppercase;
+      }
+      .hours-zoom-section .zoom-text {
+        position: absolute;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        width: 100%;
+        opacity: 0;
+      }
+      #landing-atlantis #text-3,
+      #landing-atlantis #text-4 {
+        opacity: 0;
+      }
+      .hours-zoom-section .zoom-number {
+        position: absolute;
+        font-size: clamp(10rem, 45vw, 30rem);
+        color: var(--verde);
+      }
+
+      /* categories */
+      #landing-atlantis .categories-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* Crea 3 columnas iguales */
+        gap: 2rem;
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      .categories-container-panel {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        gap: 2rem;
+      }
+
+      /* ✨ TARJETAS DE DEPORTES MÁS GRANDES ✨ */
+      .category-panel {
+        width: auto;
+        height: auto;
+        /*         background-color: var(--verde);
+ */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .category-panel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      #montana-panel:hover,
+      #futbol-panel:hover,
+      #fitness-panel:hover {
+        /* ✨ Le recordamos al navegador cómo debe mostrar el fondo ✨ */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      /* Mantenemos las imágenes separadas para cada uno */
+      #montana-panel:hover {
+        background-image: url("#");
+      }
+      #futbol-panel:hover {
+        background-image: url("#");
+      }
+      #fitness-panel:hover {
+        background-image: url("#");
+      }
+
+      #montana-panel:hover img,
+      #futbol-panel:hover img,
+      #fitness-panel:hover img {
+        opacity: 0;
+      }
+
+      .spacer-section {
+        height: 50vh;
+        width: 100%;
+      }
+      .text-reveal-section h2 {
+        font-size: clamp(3rem, 8vw, 6rem);
+      }
+      #store-section .store-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        width: 100%;
+        max-width: 1200px;
+        align-items: center;
+        text-align: left;
+      }
+      #store-section .store-info-text {
+        font-size: 1.8rem;
+        line-height: 1.4;
+      }
+      #store-section .store-info-text strong {
+        color: var(--verde);
+      }
+      #store-section .cta-buttons {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      #store-section .cta-button {
+        flex: 1;
+        min-width: 200px;
+        padding: 1rem;
+        text-align: center;
+        text-decoration: none;
+        font-size: 1.8rem;
+        border-radius: 0;
+        border: 3px solid var(--verde);
+        transition: all 0.2s ease;
+        position: relative;
+      }
+      #store-section .cta-button:hover {
+        transform: translateY(-3px);
+      }
+      #store-section .cta-button::after {
+        content: ">_";
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--verde);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      #store-section .cta-button:hover::after {
+        opacity: 1;
+      }
+      #store-section .cta-primary {
+        background-color: var(--text-primary);
+        color: var(--blue);
+        border: 3px solid var(--text-primary);
+      }
+      #store-section:hover .cta-primary:hover {
+        background-color: transparent;
+        color: var(--text-primary);
+        border: 3px solid var(--text-primary);
+      }
+      #store-section .cta-secondary {
+        background: var(--verde);
+        color: var(--blue);
+      }
+      #store-section:hover .cta-secondary:hover {
+        background: transparent;
+        color: var(--verde);
+      }
+      #store-section .map-placeholder {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2rem;
+      }
+      #store-section .map-placeholder img {
+        width: 520px;
+        height: 520px;
+        object-fit: cover;
+      }
+
+      #aspirational-section {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.4s ease,
+          visibility 0.4s ease;
+      }
+      #aspirational-section.visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: all;
+      }
+      .aspirational-content {
+        background: transparent;
+        border: 2px solid var(--verde);
+        padding: 2rem 3rem;
+        max-width: 700px;
+      }
+      .aspirational-content h2 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        color: var(--verde);
+      }
+      .aspirational-content p {
+        font-size: 1.8rem;
+        color: var(--text-primary);
+        margin-top: 1rem;
+      }
+      #close-aspirational {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 2.5rem;
+        color: var(--text-primary);
+        cursor: pointer;
+      }
+
+      /* --- Estilos para el Botón de Volver Arriba --- */
+      #landing-atlantis #scrollTopBtn {
+        position: fixed; /* Lo fija a la ventana del navegador */
+        bottom: 20px;
+        right: 20px;
+        z-index: 99; /* Se asegura que esté por encima de casi todo */
+
+        /* Estilos de diseño */
+        font-size: 2rem;
+        width: 50px;
+        height: 50px;
+        background-color: var(--neon-green);
+        color: var(--verde);
+        border: 2px solid var(--verde);
+        border-radius: 50%; /* Lo hace redondo */
+        text-align: center;
+        line-height: 50px;
+        text-decoration: none;
+
+        /* Efecto de aparición */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+      }
+
+      #landing-atlantis #scrollTopBtn.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      #aspirational-section .highlight {
+        background-color: var(--verde);
+        color: var(--blue);
+        font-weight: bold;
+      }
+
+      #aspirational-section .highlight2 {
+        background-color: var(--text-primary);
+        color: var(--blue);
+        font-weight: bold;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-20px);
+        }
+        60% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes glitch-anim {
+        0% {
+          clip: rect(6px, 9999px, 100px, 0);
+          transform: skew(0.58deg);
+        }
+        5% {
+          clip: rect(83px, 9999px, 33px, 0);
+          transform: skew(0.79deg);
+        }
+        10% {
+          clip: rect(35px, 9999px, 73px, 0);
+          transform: skew(0.1deg);
+        }
+        15% {
+          clip: rect(49px, 9999px, 75px, 0);
+          transform: skew(0.3deg);
+        }
+        20% {
+          clip: rect(74px, 9999px, 7px, 0);
+          transform: skew(0.2deg);
+        }
+        25% {
+          clip: rect(25px, 9999px, 47px, 0);
+          transform: skew(0.81deg);
+        }
+        30% {
+          clip: rect(37px, 9999px, 6px, 0);
+          transform: skew(0.72deg);
+        }
+        35% {
+          clip: rect(66px, 9999px, 41px, 0);
+          transform: skew(0.52deg);
+        }
+        40% {
+          clip: rect(20px, 9999px, 60px, 0);
+          transform: skew(0.48deg);
+        }
+        45% {
+          clip: rect(63px, 9999px, 88px, 0);
+          transform: skew(0.59deg);
+        }
+        50% {
+          clip: rect(31px, 9999px, 86px, 0);
+          transform: skew(0.55deg);
+        }
+        55% {
+          clip: rect(22px, 9999px, 10px, 0);
+          transform: skew(0.44deg);
+        }
+        60% {
+          clip: rect(8px, 9999px, 95px, 0);
+          transform: skew(0.51deg);
+        }
+        65% {
+          clip: rect(89px, 9999px, 72px, 0);
+          transform: skew(0.7deg);
+        }
+        70% {
+          clip: rect(38px, 9999px, 100px, 0);
+          transform: skew(0.33deg);
+        }
+        75% {
+          clip: rect(30px, 9999px, 60px, 0);
+          transform: skew(0.25deg);
+        }
+        80% {
+          clip: rect(37px, 9999px, 64px, 0);
+          transform: skew(0.78deg);
+        }
+        85% {
+          clip: rect(93px, 9999px, 40px, 0);
+          transform: skew(0.53deg);
+        }
+        90% {
+          clip: rect(32px, 9999px, 91px, 0);
+          transform: skew(0.38deg);
+        }
+        95% {
+          clip: rect(39px, 9999px, 10px, 0);
+          transform: skew(0.89deg);
+        }
+        100% {
+          clip: rect(27px, 9999px, 97px, 0);
+          transform: skew(0.79deg);
+        }
+      }
+      @keyframes glitch-anim2 {
+        0% {
+          clip: rect(81px, 9999px, 8px, 0);
+          transform: skew(0.55deg);
+        }
+        10% {
+          clip: rect(2px, 9999px, 73px, 0);
+          transform: skew(0.43deg);
+        }
+        20% {
+          clip: rect(80px, 9999px, 57px, 0);
+          transform: skew(0.29deg);
+        }
+        30% {
+          clip: rect(25px, 9999px, 98px, 0);
+          transform: skew(0.71deg);
+        }
+        40% {
+          clip: rect(13px, 9999px, 66px, 0);
+          transform: skew(0.12deg);
+        }
+        50% {
+          clip: rect(59px, 9999px, 16px, 0);
+          transform: skew(0.49deg);
+        }
+        60% {
+          clip: rect(38px, 9999px, 100px, 0);
+          transform: skew(0.19deg);
+        }
+        70% {
+          clip: rect(72px, 9999px, 78px, 0);
+          transform: skew(0.6deg);
+        }
+        80% {
+          clip: rect(18px, 9999px, 17px, 0);
+          transform: skew(0.24deg);
+        }
+        90% {
+          clip: rect(45px, 9999px, 39px, 0);
+          transform: skew(0.15deg);
+        }
+        100% {
+          clip: rect(96px, 9999px, 92px, 0);
+          transform: skew(0.18deg);
+        }
+      }
+      @keyframes glitch-skew {
+        0% {
+          transform: skew(0deg);
+        }
+        100% {
+          transform: skew(-2deg);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .categories-container-panel {
+          flex-direction: column;
+        }
+        .category-panel {
+          width: 90%;
+          height: 200px;
+        }
+      }
+      @media (max-width: 768px) {
+        #landing-atlantis .categories-container {
+          grid-template-columns: 1fr; /* 1 sola columna en móvil */
+        }
+
+        #store-section .store-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        #store-section .store-info {
+          grid-row: 1;
+        }
+
+        #landing-atlantis #update-required .part-2-title {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.5rem; /* Un pequeño espacio entre los elementos */
+        }
+
+        #landing-atlantis .part-2 img {
+          width: 250px; /* Reducimos el ancho del logo */
+        }
+
+        #landing-atlantis .category-panel {
+          width: auto;
+          height: 60vw;
+          max-height: 300px;
+          flex-shrink: 0;
+          animation: pulse-border 2.5s infinite;
+        }
+
+        #landing-atlantis .category-panel img {
+          width: 250px;
+          height: 250px;
+          object-fit: cover;
+        }
+
+        #landing-atlantis .category-panel::after {
+          opacity: 1;
+          transform: translateX(0);
+          animation: pulse-arrow 2.5s infinite ease-in-out;
+        }
+        /* En móvil, no necesitamos el efecto de hover en la imagen, ya que se abre el popup */
+        #landing-atlantis .category-panel:hover img {
+          opacity: 1;
+        }
+
+        /* Párrafo de "mañana empiezo" bien centrado */
+        #landing-atlantis #final-narrative h2 {
+          text-align: center;
+        }
+
+        /* Sección final de la tienda se apila y ajusta */
+        #landing-atlantis #store-section .store-grid {
+          grid-template-columns: 1fr; /* Cambiamos de 2 columnas a 1 */
+          text-align: center; /* Centramos el contenido del grid */
+        }
+        #landing-atlantis #store-section .store-info {
+          grid-row: 1; /* Nos aseguramos que la info aparezca primero */
+          text-align: center;
+        }
+        #landing-atlantis #store-section .cta-buttons {
+          flex-direction: column; /* Apilamos los botones */
+        }
+        #landing-atlantis #store-section .map-placeholder img {
+          width: 100%; /* Hacemos el mapa responsive */
+          height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="landing-atlantis">
+      <main id="landing-container">
+        <section class="section" id="hero-glitch">
+          <div>
+            <h1 class="glitch" data-text="Error en el sistema">
+              Error en el sistema
+            </h1>
+            <p class="subtext">
+              Algo nuevo llegó a Bogotá<span class="typing-cursor">_</span>
+            </p>
+          </div>
+          <div class="scroll-down-arrow">↓</div>
+        </section>
+
+        <section class="section" id="update-required">
+          <div id="update-content">
+            <h2 class="part-1">Actualización deportiva requerida...</h2>
+            <img
+              src="https://i.gifer.com/XVo6.gif"
+              alt="Reloj de arena girando"
+              class="hourglass-gif"
+            />
+            <div class="part-2">
+              <h2 class="part-2-title">
+                <span>Acude a tu</span>
+                <span>tienda más cercana</span>
+              </h2>
+            </div>
+          </div>
+        </section>
+
+        <section class="section hours-zoom-section" id="hours-journey">
+          <h2 class="zoom-text" id="text-1" style="top: 15%">
+            Cada año consumes
+          </h2>
+          <h2 class="zoom-text" id="text-2" style="bottom: 15%">
+            horas en tu celular
+          </h2>
+
+          <h1 class="zoom-number" id="zoom-number">1.800</h1>
+
+          <h2 class="zoom-text" id="text-3" style="top: 15%">
+            Con este tiempo de
+          </h2>
+          <h2 class="zoom-text" id="text-4" style="bottom: 15%">
+            horas, podrías invertirlas en:
+          </h2>
+        </section>
+
+        <section class="section" id="categories-section">
+          <div class="categories-container">
+            <div
+              class="category-panel"
+              id="montana-panel"
+              data-choice="montana"
+            >
+              <img src="#" alt="montaña y aventura" />
+            </div>
+            <div class="category-panel" id="futbol-panel" data-choice="futbol">
+              <img src="#" alt="cancha y colectivo" />
+            </div>
+            <div
+              class="category-panel"
+              id="fitness-panel"
+              data-choice="fitness"
+            >
+              <img src="#" alt="ciudad y fitness" />
+            </div>
+          </div>
+        </section>
+
+        <section class="section text-reveal-section" id="adventure-start">
+          <h2>DESCUBRE DÓNDE EMPIEZA<br />TU AVENTURA</h2>
+        </section>
+
+        <section class="section text-reveal-section" id="final-narrative">
+          <h2 id="narrative-1">
+            Tu famoso <span class="span-neon">"mañana empiezo"</span> ya tiene
+            dirección...
+          </h2>
+          <h2 id="narrative-2">
+            Hemos pasado mucho tiempo viendo la vida de otros...
+          </h2>
+          <h2 id="narrative-3">Es hora de vivir la nuestra.</h2>
+        </section>
+
+        <section class="section" id="store-section">
+          <div class="store-grid">
+            <div class="store-info">
+              <p class="store-info-text">
+                <strong>NUEVA TIENDA DEPORTIVA BOGOTÁ</strong><br />
+                Zona T / Calle 85, Bogotá<br />
+                Apertura:
+                <span class="glitch" data-text="19 de Septiembre">
+                  19 de Septiembre<span class="typing-cursor">_</span>
+                </span>
+              </p>
+              <div class="cta-buttons">
+                <a
+                  href="https://maps.app.goo.gl/xcCuae8C6jx5gP6p7"
+                  target="_blank"
+                  class="cta-button cta-primary"
+                  >LLÉVAME</a
+                >
+                <a
+                  href="https://www.google.com/calendar/render?action=TEMPLATE&text=Gran+Apertura+MegaSports&dates=20250919T100000/20250919T200000&details=No+te+pierdas+la+gran+apertura+de+nuestra+nueva+tienda+deportiva.&location=Centro+Comercial+Principal"
+                  target="_blank"
+                  class="cta-button cta-secondary"
+                  >RECORDÁRMELO</a
+                >
+              </div>
+            </div>
+            <div class="map-placeholder">
+              <a href="https://maps.app.goo.gl/xcCuae8C6jx5gP6p7">
+                <img
+                  src="https://elmejorlocal.com.co/wp-content/uploads/2022/07/1-PLANOS-COMERCIALES-01-scaled.jpg"
+                  alt="mapa de tienda deportiva Bogota"
+                />
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <a href="#hero-glitch" id="scrollTopBtn" title="volver arriba">↑</a>
+
+      <div id="aspirational-section">
+        <div id="close-aspirational">×</div>
+        <div class="aspirational-content">
+          <h2 id="aspirational-title"></h2>
+          <p id="aspirational-fact"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const updateTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#update-required",
+            pin: true,
+            scrub: 1,
+            start: "top top",
+            end: "+=3000",
+          },
+        });
+        updateTimeline
+          .from(".part-1", { autoAlpha: 0, y: 30, duration: 1 })
+          .to(".hourglass-gif", { autoAlpha: 1, duration: 1 })
+          .to(".hourglass-gif", { duration: 1 })
+          .to(".part-1, .hourglass-gif", {
+            autoAlpha: 0,
+            y: -30, // Se van hacia arriba
+            duration: 1,
+          })
+          .from(".part-2", {
+            autoAlpha: 0,
+            y: 30,
+            duration: 1,
+          })
+          .to(".part-2", { autoAlpha: 0, y: -100, duration: 1 });
+
+        // horas
+        const journeyHoursTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#hours-journey", // El trigger es nuestra nueva sección única
+            pin: true,
+            scrub: 1,
+            start: "top top",
+            end: "+=4000", // Le damos más recorrido de scroll
+          },
+        });
+
+        journeyHoursTimeline
+          .to("#text-1", { autoAlpha: 1, duration: 2 })
+          .fromTo(
+            "#zoom-number",
+            { scale: 3, autoAlpha: 0 },
+            { scale: 1, autoAlpha: 1, duration: 4 },
+          )
+          .to("#text-2", { autoAlpha: 4, duration: 2 }, "-=1") // 3. Aparece "horas en tu celular" debajo
+
+          // Pausa para leer
+          .to({}, { duration: 2 })
+
+          .to(["#text-1", "#text-2"], { autoAlpha: 0, duration: 2 }) // 4. Desaparece el texto anterior
+          .fromTo(
+            "#text-3",
+            { y: 30, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 2 },
+          ) // 5. Aparece "Con este presupuesto de"
+          .fromTo(
+            "#text-4",
+            { y: 30, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 2 },
+            "<2",
+          ); // 6. Aparece "horas podrías invertirlas en"
+
+        // --- Animación de Entrada para las Categorías ---
+        gsap.from("#categories-section .category-panel", {
+          scrollTrigger: {
+            trigger: "#categories-section",
+            start: "top 80%", // Empieza cuando el 80% de la sección es visible
+            toggleActions: "play none none reverse", // El efecto "vanish" al subir
+          },
+          opacity: 0,
+          y: 50, // Vienen desde 50px más abajo
+          stagger: 0.7, // Un retraso de 0.2s entre la aparición de cada tarjeta
+          duration: 0.8,
+        });
+
+        // Texto antes del mapa
+        gsap.from("#adventure-start h2", {
+          scale: 0.8,
+          opacity: 0,
+          scrollTrigger: {
+            trigger: "#adventure-start",
+            start: "top 70%",
+            end: "bottom bottom",
+            scrub: 1,
+          },
+        });
+        const narrativeTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#final-narrative",
+            pin: true,
+            scrub: 1,
+            start: "top top",
+            end: "+=2000",
+          },
+        });
+        narrativeTimeline
+          .fromTo(
+            "#narrative-1",
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: 2 },
+          )
+          .to("#narrative-1", { autoAlpha: 0, duration: 1 })
+          .fromTo(
+            "#narrative-2",
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: 2 },
+          )
+          .to("#narrative-2", { autoAlpha: 0, duration: 1 })
+          .fromTo(
+            "#narrative-3",
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: 2 },
+          );
+
+        // Tienda
+        gsap.from("#store-section .store-grid > *", {
+          opacity: 0,
+          y: 50,
+          stagger: 0.2,
+          scrollTrigger: {
+            trigger: "#store-section",
+            start: "top 70%",
+            toggleActions: "play none none reverse",
+          },
+        });
+
+        // Overlay y texto de las categorías
+        const choiceData = {
+          montana: {
+            title: "Con solo una parte de tu presupuesto de tiempo...",
+            fact: "Podrías hacer la expedición a la Ciudad Perdida... <span class='highlight'> ¡10 veces!</span> Y te sobraría un mundo por descubrir.",
+          },
+          futbol: {
+            title: "Con solo una parte de tu presupuesto de tiempo...",
+            fact: "Podrías asegurar <span class='highlight2'> tres 'picaditos' a la semana con los parcer@s</span> y aún te sobraría tiempo para volverte el DT que ve todos los partidos.",
+          },
+          fitness: {
+            title: "Con solo una parte de tu presupuesto de tiempo...",
+            fact: "Podrías <span class='highlight'> ganar la fuerza del gimnasio</span> y <span class='highlight2'> la resistencia de un triatleta</span>, y aún te quedarían más de 1,500 horas libres para dominar ambas disciplinas.",
+          },
+        };
+        const aspirationalSection = document.getElementById(
+          "aspirational-section",
+        );
+        document.querySelectorAll(".category-panel").forEach((panel) => {
+          panel.addEventListener("click", (e) => {
+            const data = choiceData[e.currentTarget.dataset.choice];
+            if (!data) return;
+            aspirationalSection.querySelector(
+              "#aspirational-title",
+            ).textContent = data.title;
+            aspirationalSection.querySelector("#aspirational-fact").innerHTML =
+              data.fact;
+            aspirationalSection.classList.add("visible");
+            document.body.classList.add("modal-open");
+            gsap.from(".aspirational-content > *", {
+              autoAlpha: 0,
+              y: 20,
+              duration: 0.5,
+              stagger: 0.2,
+            });
+          });
+        });
+        function closeAspirational() {
+          aspirationalSection.classList.remove("visible");
+          document.body.classList.remove("modal-open");
+        }
+        aspirationalSection
+          .querySelector("#close-aspirational")
+          .addEventListener("click", closeAspirational);
+        aspirationalSection.addEventListener("click", (e) => {
+          if (e.target === aspirationalSection) {
+            closeAspirational();
+          }
+        });
+
+        // --- ✨ Lógica para el botón de Volver Arriba ✨ ---
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        ScrollTrigger.create({
+          trigger: "#store-section", // La última sección de tu página
+          start: "bottom bottom", // Se activa cuando el final de la sección llega al final de la pantalla
+          onEnter: () => scrollTopBtn.classList.add("visible"), // Muestra el botón
+          onLeaveBack: () => scrollTopBtn.classList.add("visible"), // Lo oculta si subes
+        });
+
+        scrollTopBtn.addEventListener("click", (e) => {
+          e.preventDefault(); // Prevenimos el salto brusco del ancla
+
+          // Usamos GSAP para una animación de scroll suave hasta el inicio (0)
+          gsap.to(window, {
+            duration: 1.5, // Duración de la animación en segundos
+            scrollTo: 0,
+            ease: "power2.inOut", // Efecto de suavidad
+          });
+        });
+      });
+
+      window.addEventListener("load", () => {
+        ScrollTrigger.refresh();
+      });
+    </script>
+  </body>
+</html>
